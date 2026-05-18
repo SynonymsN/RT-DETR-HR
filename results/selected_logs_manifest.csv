@@ -1,0 +1,13 @@
+Folder,Purpose,Related summary
+gc10/final_rtdetr_hr,Final RT-DETR-HR GC10-DET model,table3_summary.csv; table4_summary.csv; table5_summary.csv
+gc10/table3_standard_r18,Standard RT-DETR-R18 reference,table3_summary.csv
+gc10/table3_slim_baseline,Slim RT-DETR-R18 control baseline,table3_summary.csv
+gc10/table4_variant_a_p5,Table 4 Variant A selected log,table4_summary.csv
+gc10/table4_variant_b_p4p5,Table 4 Variant B selected CSV log,table4_summary.csv
+gc10/table4_variant_c_p3p5,Table 4 Variant C selected log,table4_summary.csv
+gc10/table4_variant_e_all_gsconv,Table 4 Variant E selected log,table4_summary.csv
+gc10/table5_hidden128,Table 5 hidden dimension 128 selected log,table5_summary.csv
+gc10/table5_hidden160,Table 5 hidden dimension 160 selected log,table5_summary.csv
+gc10/table5_hidden224,Table 5 hidden dimension 224 selected log,table5_summary.csv
+extensions/directional_lsk_p23,Extension experiment for reviewer-requested directional modeling discussion,extension_summary.csv
+extensions/shared_head,Extension experiment for reviewer-requested shared-head discussion,extension_summary.csv

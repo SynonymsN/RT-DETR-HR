@@ -1,0 +1,3 @@
+model: ultralytics/cfg/ablation_param_share_direction/models/rtdetr-r18-slim1111-hwd-directional-lsk-p2-hybridslim192.yaml
+project: runs/gc10-net/final_paramshare_direction
+name: v2_final_directional_lsk_siou_aug400

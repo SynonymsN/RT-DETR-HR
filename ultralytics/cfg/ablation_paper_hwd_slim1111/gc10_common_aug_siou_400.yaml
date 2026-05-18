@@ -1,0 +1,37 @@
+data: dataset/gc10_net/data.yaml
+epochs: 400
+patience: 0
+batch: 16
+imgsz: 640
+device: '0'
+workers: 4
+optimizer: AdamW
+amp: true
+pretrained: true
+seed: 0
+deterministic: true
+
+lr0: 0.0001
+lrf: 1.0
+momentum: 0.9
+weight_decay: 0.0001
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+bbox_iou: siou
+
+close_mosaic: 20
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.5
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.15
+copy_paste: 0.3

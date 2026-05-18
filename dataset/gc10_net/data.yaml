@@ -1,0 +1,18 @@
+# Update this path before training or validation.
+path: /path/to/GC10-DET-yolo
+train: images/train
+val: images/val
+test: images/val
+
+nc: 10
+names:
+  0: crescent_gap
+  1: crease
+  2: silk_spot
+  3: water_spot
+  4: weld_line
+  5: inclusion
+  6: oil_spot
+  7: rolled_pit
+  8: punching
+  9: waist_folding

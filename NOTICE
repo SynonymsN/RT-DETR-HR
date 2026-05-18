@@ -1,0 +1,11 @@
+RT-DETR-HR release notice
+
+This repository is a curated research release for the manuscript
+"RT-DETR-HR: A Real-Time High-Resolution Detector with Asymmetric
+Heterogeneous Fusion for Optical Inspection of Steel Surface Defects".
+
+The implementation is based on the Ultralytics YOLO/RT-DETR codebase.
+Source files in `ultralytics/` retain the upstream AGPL-3.0 licensing
+context. Project-specific model configurations, experiment summaries,
+selected logs, and the released GC10-DET checkpoint are provided for
+research reproducibility.

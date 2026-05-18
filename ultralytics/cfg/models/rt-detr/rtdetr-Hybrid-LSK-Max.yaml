@@ -1,0 +1,47 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# Hybrid-LSK-Max: Hybrid-LSK + EMA(P3/P4/P5) + SimSPPF(Top)
+
+nc: 10
+
+scales:
+  l: [1.00, 1.00, 1024]
+
+backbone:
+  # [from, repeats, module, args]
+  # Stem (Index 0-2)
+  - [-1, 1, ConvNormLayer, [32, 3, 2, 1]] # 0
+  - [-1, 1, ConvNormLayer, [32, 3, 1, 1]] # 1
+  - [-1, 1, ConvNormLayer, [64, 3, 1, 1]] # 2
+  
+  # Stage 1 (Index 3-5)
+  - [-1, 1, HWD, [64]] # 3
+  - [-1, 1, Blocks, [64, BasicBlock, 1, 2, 'relu']] # 4
+  - [-1, 1, LSKBlock, [64]] # 5
+  
+  # Stage 2 (Index 6-8)
+  - [-1, 1, HWD, [128]] # 6
+  - [-1, 1, Blocks, [128, BasicBlock, 1, 2, 'relu']] # 7
+  - [-1, 1, LSKBlock, [128]] # 8   # P3
+  
+  # Stage 3 (Index 9-11)
+  - [-1, 1, HWD, [256]] # 9
+  - [-1, 1, Blocks, [256, BasicBlock, 1, 2, 'relu']] # 10
+  - [-1, 1, LSKBlock, [256]] # 11  # P4
+
+  # Stage 4 (Index 12-14)
+  - [-1, 1, HWD, [512]] # 12
+  - [-1, 1, Blocks, [512, BasicBlock, 1, 2, 'relu']] # 13
+  - [-1, 1, LSKBlock, [512]] # 14  # P5
+
+head:
+  # EMA refine on P3/P4/P5
+  - [8, 1, EMA, [128]]   # 15
+  - [11, 1, EMA, [256]]  # 16
+  - [14, 1, EMA, [512]]  # 17
+
+  # SimSPPF on top (P5 refined)
+  - [17, 1, SimSPPF, [1024, 5]]    # 18
+
+  # Hybrid encoder/decoder on refined features
+  - [[15, 16, 18], 1, RTDETRHybridEncoder, [256]]
+  - [[15, 16, 18], 1, RTDETRDecoder, [nc, 256, 300, 4, 8, 3]]

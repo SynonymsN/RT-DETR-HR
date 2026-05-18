@@ -1,0 +1,7 @@
+﻿Item,Run directory,CSV rows,Last epoch,Duplicate epochs,Best epoch,mAP50 (%),mAP50:95 (%),Recall (%),Precision (%),Params (M),GFLOPs,Note
+RT-DETR-R18 reference,gc10-net/table3_paper_hwd_slim1111/t3s_0_standard_r18_siou_aug400,400,400,0,398,71.55,35.38,70.78,70.84,20.18,58.6,Matches manuscript Table 3 row 1.
+"Slim RT-DETR-R18 [1,1,1,1]",gc10-net/table3_paper_hwd_slim1111/t3s_1_slim_baseline_siou_aug400,400,400,0,286,67.64,32.89,66.76,70.35,17.09,49.2,Matches manuscript Table 3 row 2.
++ HWD,gc10-net/table3_paper_hwd_slim1111/t3s_2_slim_backbone_hwd_siou_aug400,810,400,410,350,71.95,34.47,64.88,75.86,16.25,48.4,Raw CSV contains resumed/duplicate epochs; summary uses best recorded metric.
++ HWD + LSK,gc10-net/table3_paper_hwd_slim1111/t3s_3_slim_backbone_hwd_lsk_siou_aug400,800,400,400,371,73.03,35.61,68.62,76.69,16.67,49.7,Raw CSV contains resumed/duplicate epochs; summary uses best recorded metric.
++ HWD + LSK + P2,gc10-net/table3_paper_hwd_slim1111/t3s_4_slim_backbone_hwd_lsk_p2_siou_aug400,540,120,140,267,71.19,35.34,66.50,69.63,16.79,87.1,Raw CSV contains resumed/duplicate epochs; summary uses best recorded metric.
+RT-DETR-HR final,gc10-net/table3_paper_hwd_slim1111/t3s_5_slim_backbone_hwd_lsk_p2_hybridslim192_siou_aug400,400,400,0,315,73.60,35.89,66.67,80.40,16.62,80.6,Primary released model.

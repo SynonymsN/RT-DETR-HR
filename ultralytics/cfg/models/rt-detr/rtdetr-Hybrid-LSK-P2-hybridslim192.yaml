@@ -1,0 +1,40 @@
+## RT-DETR Hybrid LSK-P2 with HybridSlim neck (P2 slim, P3-5 Conv), hidden_dim=192
+
+nc: 10  # GC10-DET classes (can be overridden by dataset yaml)
+scales:
+  l: [1.00, 1.00, 1024]
+
+backbone:
+  # [from, repeats, module, args]
+  # Stem
+  - [-1, 1, ConvNormLayer, [32, 3, 2, 1]] # 0
+  - [-1, 1, ConvNormLayer, [32, 3, 1, 1]] # 1
+  - [-1, 1, ConvNormLayer, [64, 3, 1, 1]] # 2
+  
+  # Stage 1 (P2, Stride 4) - 64 channels
+  - [-1, 1, HWD, [64]] # 3
+  - [-1, 1, Blocks, [64, BasicBlock, 1, 2, 'relu']] # 4
+  - [-1, 1, LSKBlock, [64]] # 5  <-- Output P2 (Index 5)
+
+  # Stage 2 (P3, Stride 8) - 128 channels
+  - [-1, 1, HWD, [128]] # 6
+  - [-1, 1, Blocks, [128, BasicBlock, 1, 2, 'relu']] # 7
+  - [-1, 1, LSKBlock, [128]] # 8 <-- Output P3 (Index 8)
+
+  # Stage 3 (P4, Stride 16) - 256 channels
+  - [-1, 1, HWD, [256]] # 9
+  - [-1, 1, Blocks, [256, BasicBlock, 1, 2, 'relu']] # 10
+  - [-1, 1, LSKBlock, [256]] # 11 <-- Output P4 (Index 11)
+
+  # Stage 4 (P5, Stride 32) - 512 channels
+  - [-1, 1, HWD, [512]] # 12
+  - [-1, 1, Blocks, [512, BasicBlock, 1, 2, 'relu']] # 13
+  - [-1, 1, LSKBlock, [512]] # 14 <-- Output P5 (Index 14)
+
+head:
+  # HybridSlim encoder: 显式接收 4 层输入 [P2, P3, P4, P5]
+  # 仅在 P2 路径使用 Slim（GSConv），P3/4/5 保持 Conv+RepC3，hidden_dim=192
+  - [[5, 8, 11, 14], 1, RTDETRHybridEncoder4HybridSlim, [192]]
+  
+  # Decoder: hidden_dim 同样为 192，与 Heavy/Lite-160 对齐配置
+  - [[5, 8, 11, 14], 1, RTDETRDecoder, [nc, 192, 300, 4, 8, 6]]

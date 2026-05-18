@@ -1,0 +1,27 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# Model: RT-DETR-Hybrid-LSK-P2 (Decoder-only 4-scale variant)
+# Description: ResNet18-LSK backbone with P2-P5 fed directly to RTDETRDecoder.
+
+nc: 10
+scales:
+  l: [1.00, 1.00, 1024]
+
+backbone:
+  - [-1, 1, ConvNormLayer, [32, 3, 2, 1]]
+  - [-1, 1, ConvNormLayer, [32, 3, 1, 1]]
+  - [-1, 1, ConvNormLayer, [64, 3, 1, 1]]
+  - [-1, 1, HWD, [64]]
+  - [-1, 1, Blocks, [64, BasicBlock, 1, 2, 'relu']]
+  - [-1, 1, LSKBlock, [64]]     # P2
+  - [-1, 1, HWD, [128]]
+  - [-1, 1, Blocks, [128, BasicBlock, 1, 2, 'relu']]
+  - [-1, 1, LSKBlock, [128]]    # P3
+  - [-1, 1, HWD, [256]]
+  - [-1, 1, Blocks, [256, BasicBlock, 1, 2, 'relu']]
+  - [-1, 1, LSKBlock, [256]]    # P4
+  - [-1, 1, HWD, [512]]
+  - [-1, 1, Blocks, [512, BasicBlock, 1, 2, 'relu']]
+  - [-1, 1, LSKBlock, [512]]    # P5
+
+head:
+  - [[5, 8, 11, 14], 1, RTDETRDecoder, [nc, 256, 300, 4, 8, 6]]

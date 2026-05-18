@@ -1,0 +1,4 @@
+model: ultralytics/cfg/table5_hidden_dim/models/rtdetr-r18-slim1111-hwd-lsk-p2-hybridslim192.yaml
+project: runs/gc10-net/table5_hidden_dim
+name: t5_hiddim192_hwd_lsk_p2_hybridslim_siou_aug400
+

@@ -1,0 +1,51 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# DMS-Net: GnConv Backbone + EMA Attention + AFPN Neck
+# Designed for Steel Surface Defect Detection (NEU-DET)
+
+scales:
+  l: [1.00, 1.00, 1024]
+
+backbone:
+  # [from, repeats, module, args]
+  
+  # --- Stem ---
+  # 如果有 Focus/SPD 就用，没有就保持 ConvNormLayer
+  - [-1, 1, Focus, [64, 3, 2]] # 0 (优先用 Focus，无则回退 ConvNormLayer)
+  - [-1, 1, ConvNormLayer, [64, 3, 1, 1, 'relu']] # 1
+  - [-1, 1, ConvNormLayer, [64, 3, 1, 1, 'relu']] # 2
+  
+  # --- Stage 1 (P2) ---
+  - [-1, 1, nn.MaxPool2d, [3, 2, 1]] # 3-P2/4
+  - [-1, 2, Blocks, [64, BasicBlock, 1]] # 4
+  # 🔵 插入 EMA (增强小目标)
+  - [-1, 1, EMA, [64]] # 5
+  
+  # --- Stage 2 (P3) ---
+  - [-1, 1, ConvNormLayer, [128, 3, 2, 1, 'relu']] # 6-P3/8
+  - [-1, 2, Blocks, [128, BasicBlock, 1]] # 7
+  # 🔵 插入 EMA
+  - [-1, 1, EMA, [128]] # 8
+  
+  # --- Stage 3 (P4) - 魔改区 ---
+  - [-1, 1, ConvNormLayer, [256, 3, 2, 1, 'relu']] # 9-P4/16
+  # 🔴 Backbone 替换：保持 BasicBlock 提取基础特征，后接 GnConv 提取高阶特征
+  - [-1, 2, Blocks, [256, BasicBlock, 1]] # 10
+  - [-1, 1, GnConv, [256]] # 11 (高阶空间交互)
+  # 🔵 插入 EMA
+  - [-1, 1, EMA, [256]] # 12
+  
+  # --- Stage 4 (P5) - 魔改区 ---
+  - [-1, 1, ConvNormLayer, [512, 3, 2, 1, 'relu']] # 13-P5/32
+  - [-1, 2, Blocks, [512, BasicBlock, 1]] # 14
+  # 🔴 Backbone 增强
+  - [-1, 1, GnConv, [512]] # 15
+  # 🔵 插入 EMA
+  - [-1, 1, EMA, [512]] # 16
+
+head:
+  # Neck: 使用 AFPN_Block (三层融合)
+  # 输入来自 [8, 12, 16] (即每个 Stage 最后的 EMA 输出)
+  - [[8, 12, 16], 1, AFPN_Block, [256]] # 17
+  
+  # Detect Head
+  - [-1, 1, RTDETRDecoder, [6, 256, 300, 4, 8, 3]] # 6 classes

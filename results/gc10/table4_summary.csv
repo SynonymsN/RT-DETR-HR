@@ -1,0 +1,7 @@
+﻿Item,Run directory,CSV rows,Last epoch,Duplicate epochs,Best epoch,mAP50 (%),mAP50:95 (%),Recall (%),Precision (%),Params (M),GFLOPs,Note
+Variant A: P5 standard,gc10-net/table4_hwd_lsk_slim192/t4_0_hwd_lsk_p5_standard192_siou_aug400,400,400,0,383,71.41,35.45,68.36,71.04,12.97,28.3,Matches manuscript Table 4 Variant A.
+Variant B: P4-P5 standard,gc10-net/table4_hwd_lsk_slim192/t4_0b_hwd_lsk_p4p5_standard192_siou_aug400,361,361,0,350,71.95,36.45,67.77,73.96,14.24,31.2,Best epoch 350; run folder has 361 rows.
+Variant C: P3-P5 standard,gc10-net/table4_hwd_lsk_slim192/t4_1_hwd_lsk_p3p5_standard192_siou_aug400,400,400,0,356,71.09,34.20,69.93,67.41,15.52,42.6,Matches manuscript Table 4 Variant C.
+Variant D: P2-P5 standard,gc10-net/table3_paper_hwd_slim1111/t3s_4_slim_backbone_hwd_lsk_p2_siou_aug400,540,120,140,267,71.19,35.34,66.50,69.63,16.79,87.1,Reused from Table 3 row +P2.
+Variant E: P2-P5 all GSConv,gc10-net/table4_hwd_lsk_slim192/t4_3_hwd_lsk_p2p5_all_slim192_siou_aug400,400,400,0,338,73.55,36.15,72.36,73.57,16.16,76.7,Matches manuscript Table 4 Variant E.
+RT-DETR-HR HybridSlim,gc10-net/table3_paper_hwd_slim1111/t3s_5_slim_backbone_hwd_lsk_p2_hybridslim192_siou_aug400,400,400,0,315,73.60,35.89,66.67,80.40,16.62,80.6,Final model reused from Table 3.

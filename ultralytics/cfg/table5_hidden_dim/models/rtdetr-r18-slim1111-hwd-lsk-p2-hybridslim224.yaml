@@ -1,0 +1,59 @@
+﻿# Table 5 hidden-dim ablation: [1,1,1,1] + HWD + LSK + P2 + HybridSlim, hidden_dim=224.
+
+nc: 10
+scales:
+  l: [1.00, 1.00, 1024]
+
+backbone:
+  - [-1, 1, ConvNormLayer, [32, 3, 2, 1]] # 0-P1/2
+  - [-1, 1, ConvNormLayer, [32, 3, 1, 1]] # 1
+  - [-1, 1, ConvNormLayer, [64, 3, 1, 1]] # 2
+  - [-1, 1, HWD, [64]] # 3-P2/4
+  - [-1, 1, Blocks, [64, BasicBlock, 1, 2, 'relu']] # 4
+  - [-1, 1, LSKBlock, [64]] # 5 P2
+  - [-1, 1, HWD, [128]] # 6-P3/8
+  - [-1, 1, Blocks, [128, BasicBlock, 1, 2, 'relu']] # 7
+  - [-1, 1, LSKBlock, [128]] # 8 P3
+  - [-1, 1, HWD, [256]] # 9-P4/16
+  - [-1, 1, Blocks, [256, BasicBlock, 1, 2, 'relu']] # 10
+  - [-1, 1, LSKBlock, [256]] # 11 P4
+  - [-1, 1, HWD, [512]] # 12-P5/32
+  - [-1, 1, Blocks, [512, BasicBlock, 1, 2, 'relu']] # 13
+  - [-1, 1, LSKBlock, [512]] # 14 P5
+
+head:
+  - [14, 1, Conv, [224, 1, 1, None, 1, 1, False]] # 15 input_proj P5
+  - [-1, 1, AIFI, [1024, 8]] # 16
+  - [-1, 1, Conv, [224, 1, 1]] # 17 Y5
+
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 18
+  - [11, 1, Conv, [224, 1, 1, None, 1, 1, False]] # 19 input_proj P4
+  - [[-2, -1], 1, Concat, [1]] # 20
+  - [-1, 3, RepC3, [224, 0.5]] # 21
+  - [-1, 1, Conv, [224, 1, 1]] # 22 Y4
+
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 23
+  - [8, 1, Conv, [224, 1, 1, None, 1, 1, False]] # 24 input_proj P3
+  - [[-2, -1], 1, Concat, [1]] # 25
+  - [-1, 3, RepC3, [224, 0.5]] # 26
+  - [-1, 1, Conv, [224, 1, 1]] # 27 Y3
+
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 28
+  - [5, 1, GSConv, [224, 1, 1]] # 29 input_proj P2
+  - [[-2, -1], 1, Concat, [1]] # 30
+  - [-1, 3, VoVGSCSP, [224, 0.5]] # 31 Y2
+
+  - [-1, 1, GSConv, [224, 3, 2]] # 32 P2->P3
+  - [[-1, 27], 1, Concat, [1]] # 33
+  - [-1, 3, RepC3, [224, 0.5]] # 34 F3
+
+  - [-1, 1, Conv, [224, 3, 2]] # 35 P3->P4
+  - [[-1, 22], 1, Concat, [1]] # 36
+  - [-1, 3, RepC3, [224, 0.5]] # 37 F4
+
+  - [-1, 1, Conv, [224, 3, 2]] # 38 P4->P5
+  - [[-1, 17], 1, Concat, [1]] # 39
+  - [-1, 3, RepC3, [224, 0.5]] # 40 F5
+
+  - [[31, 34, 37, 40], 1, RTDETRDecoder, [nc, 224, 300, 4, 8, 6]]
+

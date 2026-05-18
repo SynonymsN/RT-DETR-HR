@@ -1,0 +1,64 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# TDFI-Net: Tri-Dynamic Feature Interaction Network
+# 1. Backbone: ResNet-18 (Pretrained, Stable)
+# 2. Dynamic 1: EMA (Channel Attention for Noise Suppression)
+# 3. Dynamic 2: BiFPN (Weighted Scale Fusion)
+# 4. Dynamic 3: DySample (Content-aware Upsampling for Detail Recovery)
+
+# Parameters
+nc: 6
+scales:
+  l: [1.00, 1.00, 1024]
+
+backbone:
+  # Standard ResNet-18 (Keep strictly unchanged for loading baseline weights)
+  - [-1, 1, ConvNormLayer, [32, 3, 2, None, False, 'relu']] # 0
+  - [-1, 1, ConvNormLayer, [32, 3, 1, None, False, 'relu']] # 1
+  - [-1, 1, ConvNormLayer, [64, 3, 1, None, False, 'relu']] # 2
+  - [-1, 1, nn.MaxPool2d, [3, 2, 1]] # 3
+  - [-1, 1, Blocks, [64, BasicBlock, 2, 2, 'relu']] # 4 (P2)
+  - [-1, 1, Blocks, [128, BasicBlock, 2, 3, 'relu']] # 5 (P3)
+  - [-1, 1, Blocks, [256, BasicBlock, 2, 4, 'relu']] # 6 (P4)
+  - [-1, 1, Blocks, [512, BasicBlock, 2, 5, 'relu']] # 7 (P5)
+
+head:
+  # Dynamic 1: EMA
+  - [5, 1, EMA, [128]]  # 8
+  - [6, 1, EMA, [256]]  # 9
+  - [7, 1, EMA, [512]]  # 10
+
+  # P5 processing with AIFI
+  - [10, 1, Conv, [256, 1, 1, None, 1, 1, False]] # 11
+  - [-1, 1, AIFI, [1024, 8]] # 12
+  - [-1, 1, Conv, [256, 1, 1]] # 13 (P5 Ready)
+
+  # BiFPN Layer 1 (Top-Down)
+  # P4 input proj
+  - [9, 1, Conv, [256, 1, 1, None, 1, 1, False]] # 14 (P4 Proj)
+  # DySample upsample from P5
+  - [13, 1, DySample, [2, 'lp']] # 15 (P5 Up)
+  # Fusion: P5_up + P4
+  - [[15, 14], 1, Concat, [1]] # 16
+  - [-1, 3, RepC3, [256, 0.5]] # 17 (P4 Fused)
+
+  # P3 input proj
+  - [8, 1, Conv, [256, 1, 1, None, 1, 1, False]] # 18 (P3 Proj)
+  # DySample upsample from P4
+  - [17, 1, DySample, [2, 'lp']] # 19 (P4 Up)
+  # Fusion: P4_up + P3
+  - [[19, 18], 1, Concat, [1]] # 20
+  - [-1, 3, RepC3, [256, 0.5]] # 21 (P3 Fused / Output)
+
+  # BiFPN Layer 2 (Bottom-Up)
+  # P3 -> P4
+  - [21, 1, Conv, [256, 3, 2]] # 22 (Downsample)
+  - [[22, 17], 1, Concat, [1]] # 23
+  - [-1, 3, RepC3, [256, 0.5]] # 24 (P4 Output)
+
+  # P4 -> P5
+  - [24, 1, Conv, [256, 3, 2]] # 25 (Downsample)
+  - [[25, 13], 1, Concat, [1]] # 26
+  - [-1, 3, RepC3, [256, 0.5]] # 27 (P5 Output)
+
+  # Detect Head
+  - [[21, 24, 27], 1, RTDETRDecoder, [nc, 256, 300, 4, 8, 3]]

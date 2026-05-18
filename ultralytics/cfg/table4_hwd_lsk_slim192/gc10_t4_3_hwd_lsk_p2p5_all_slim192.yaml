@@ -1,0 +1,3 @@
+model: ultralytics/cfg/table4_hwd_lsk_slim192/models/rtdetr-r18-slim1111-hwd-lsk-t4-p2p5-all-slim192.yaml
+project: runs/gc10-net/table4_hwd_lsk_slim192
+name: t4_3_hwd_lsk_p2p5_all_slim192_siou_aug400

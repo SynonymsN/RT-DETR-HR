@@ -1,0 +1,12 @@
+﻿Class ID,Class Name,Baseline AP50,Ours AP50,Baseline Recall,Ours Recall,Delta AP50,Delta Recall,Target Module
+0,3_yueyawan,96.82,97.11,100.0,100.0,0.29,0.0,HybridSlim
+1,9_zhehen,99.5,99.5,100.0,100.0,0.0,0.0,HybridSlim
+2,6_siban,51.58,52.17,46.44,53.09,0.59,6.64,HybridSlim
+3,4_shuiban,79.4,81.99,80.0,74.64,2.6,-5.36,HybridSlim
+4,2_hanfeng,93.51,95.23,95.03,98.28,1.72,3.25,HybridSlim
+5,7_yiwu,28.13,25.15,34.48,27.59,-2.98,-6.9,HybridSlim
+6,5_youban,55.75,57.78,46.81,55.32,2.03,8.51,HybridSlim
+7,8_yahen,34.3,33.04,38.29,33.33,-1.27,-4.96,HybridSlim
+8,1_chongkong,97.44,96.19,100.0,97.3,-1.25,-2.7,HybridSlim
+9,10_yaozhe,77.34,82.01,65.0,74.63,4.67,9.63,HybridSlim
+Overall,All (aggregate),71.38,72.02,70.61,71.42,0.64,0.81,ALL

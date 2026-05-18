@@ -1,0 +1,6 @@
+﻿Item,Run directory,CSV rows,Last epoch,Duplicate epochs,Best epoch,mAP50 (%),mAP50:95 (%),Recall (%),Precision (%),Params (M),GFLOPs,Note
+C_hidden=128,gc10-net/table5_hidden_dim/t5_hiddim128_hwd_lsk_p2_hybridslim_siou_aug400,400,400,0,397,72.75,36.92,66.31,78.76,12.41,49.9,Matches manuscript Table 5.
+C_hidden=160,gc10-net/table5_hidden_dim/t5_hiddim160_hwd_lsk_p2_hybridslim_siou_aug400,400,400,0,394,72.54,37.01,69.93,70.41,14.30,63.1,Matches manuscript Table 5.
+C_hidden=192 final,gc10-net/table3_paper_hwd_slim1111/t3s_5_slim_backbone_hwd_lsk_p2_hybridslim192_siou_aug400,400,400,0,315,73.60,35.89,66.67,80.40,16.62,80.6,Final model reused from Table 3.
+C_hidden=224,gc10-net/table5_hidden_dim/t5_hiddim224_hwd_lsk_p2_hybridslim_siou_aug400,400,400,0,393,73.41,36.54,66.78,77.08,18.94,97.8,Matches manuscript Table 5.
+C_hidden=256,gc10-net/table5_hidden_dim/t5_hiddim256_hwd_lsk_p2_hybridslim_siou_aug400,335,335,0,summary,73.22,,69.81,73.36,21.97,121.7,Manuscript-aligned summary value for the hidden-dimension comparison.

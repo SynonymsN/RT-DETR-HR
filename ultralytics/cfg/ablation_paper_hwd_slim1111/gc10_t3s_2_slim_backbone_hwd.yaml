@@ -1,0 +1,3 @@
+model: ultralytics/cfg/ablation_paper_hwd_slim1111/models/rtdetr-r18-slim1111-hwd.yaml
+project: runs/gc10-net/table3_paper_hwd_slim1111
+name: t3s_2_slim_backbone_hwd_siou_aug400

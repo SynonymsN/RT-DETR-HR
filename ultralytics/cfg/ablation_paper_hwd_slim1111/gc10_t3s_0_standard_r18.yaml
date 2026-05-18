@@ -1,0 +1,3 @@
+model: ultralytics/cfg/models/rt-detr/rtdetr-r18.yaml
+project: runs/gc10-net/table3_paper_hwd_slim1111_ref
+name: t3s_0_standard_r18_siou_aug400
