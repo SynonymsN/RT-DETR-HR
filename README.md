@@ -74,12 +74,6 @@ python detect.py \
   --device 0
 ```
 
-## FPS Example
-
-```bash
-python get_FPS.py --weights weights/rtdetr_hr_gc10_best.pt --device 0
-```
-
 ## Notes
 
 Only curated logs are included here. The full local `runs/` folder was not released because it also contains exploratory runs, resumed logs, backups, and experiments that are not part of the final manuscript evidence.
